@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
     // ─── SIMPLE MODE ───────────────────────────────────────────────────────────
     if (!advanced) {
       const response = await groq.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
+        model: "qwen/qwen3.6-27b",
         messages: [
           {
             role: "system",
@@ -55,7 +55,7 @@ Rules:
 
     // Agent 1 — LOD Analyst
     const agent1 = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         {
           role: "system",
@@ -73,7 +73,7 @@ Be analytical. Use 3 bullet points max.`
 
     // Agent 2 — Data Structure Expert
     const agent2 = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         {
           role: "system",
@@ -91,7 +91,7 @@ Be specific. Max 3 bullet points.`
 
     // Agent 3 — LOD Developer
     const agent3 = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         {
           role: "system",
@@ -114,7 +114,7 @@ Max 80 words.`
 
     // Agent 4 — LOD Reviewer (receives agent3 output)
     const agent4 = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         {
           role: "system",
@@ -136,7 +136,7 @@ Be direct. Max 120 words.`
 
     // Agent 5 — Plain English Explainer (receives agent4 output)
     const agent5 = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         {
           role: "system",
@@ -167,7 +167,6 @@ Write warmly, as if explaining to a junior analyst. Max 120 words.`
   } catch (error) {
     console.error("TableauIQ generate error:", error);
 
-    // Friendly error messages
     if (error.status === 429) {
       return res.status(429).json({ error: "Rate limit hit — please wait a moment and try again." });
     }
